@@ -23,6 +23,14 @@ The menu bar icon is a kettle. It puffs steam when Kettle starts and keeps steam
 
 ## Install
 
+With [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask yildizserhat/tap/kettle
+```
+
+Or by hand:
+
 1. Download `Kettle-<version>.zip` from the [latest release](https://github.com/yildizserhat/kettle-macos/releases/latest).
 2. Unzip it and drag **Kettle** to your Applications folder.
 3. Open Kettle. There's no Dock icon or window: look for the kettle in the menu bar.
@@ -156,7 +164,7 @@ log stream --level debug --predicate 'subsystem == "com.serhat.kettle"'
 1. In Settings → General, turn **Launch at login** off, then quit Kettle (menu bar popover → Quit).
 2. Remove the wake rule: `sudo rm /etc/sudoers.d/kettle-pmset`. Wakes already scheduled expire within two days;
    cancel one sooner with `sudo pmset schedule cancel wake "MM/dd/yy HH:mm:ss" Kettle`.
-3. Delete Kettle from Applications.
+3. Delete Kettle from Applications (or `brew uninstall --cask kettle`).
 4. Delete the data folder: `rm -rf ~/Library/Application\ Support/Kettle`.
 
 ## Why not the App Store
