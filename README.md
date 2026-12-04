@@ -6,6 +6,8 @@ The main use: send a short prompt to an AI coding CLI (Claude Code, Codex or Gem
 usage window has already started when you sit down. Kettle can wake the Mac from sleep just before a task, and
 it can keep the Mac awake while Claude Code, Codex or Gemini is busy, so long jobs aren't cut off by sleep.
 
+<p align="center"><img src="docs/popover.png" width="360" alt="Kettle's menu bar popover: the next run, Keep awake set to While AI works, the scheduled wake and today's three tasks"></p>
+
 ## What it does
 
 - **Tasks.** Each task runs on the days and at the time you choose. A task can:
