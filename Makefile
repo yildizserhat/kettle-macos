@@ -12,7 +12,7 @@ RELEASE_APP := $(DERIVED)/Build/Products/Release/$(APP_NAME).app
 XCB         := xcodebuild -project $(PROJECT) -scheme $(APP_NAME) -derivedDataPath $(DERIVED) \
                -destination 'platform=macOS,arch=arm64'
 
-.PHONY: gen build run test release icon clean check-xcodegen
+.PHONY: gen build run test release dist icon clean check-xcodegen
 
 check-xcodegen:
 	@command -v xcodegen >/dev/null 2>&1 || { echo "xcodegen not found. Install it with: brew install xcodegen"; exit 1; }
@@ -38,6 +38,10 @@ release: gen
 	rm -rf "/Applications/$(APP_NAME).app"
 	ditto "$(RELEASE_APP)" "/Applications/$(APP_NAME).app"
 	@echo "Installed /Applications/$(APP_NAME).app"
+
+# Notarized zip for downloading (GitHub release / Homebrew). Needs a paid team; see Scripts/dist.sh.
+dist: gen
+	Scripts/dist.sh
 
 # Regenerates the AppIcon PNGs from Scripts/make-icon.swift.
 icon:

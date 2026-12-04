@@ -21,18 +21,25 @@ it can keep the Mac awake while Claude Code, Codex or Gemini is busy, so long jo
 
 The menu bar icon is a kettle. It puffs steam when Kettle starts and keeps steaming while a task runs.
 
-## Requirements
+## Install
+
+1. Download `Kettle-<version>.zip` from the [latest release](https://github.com/yildizserhat/kettle-macos/releases/latest).
+2. Unzip it and drag **Kettle** to your Applications folder.
+3. Open Kettle. There's no Dock icon or window: look for the kettle in the menu bar.
+
+Kettle is signed with a Developer ID and notarized by Apple, so it opens like any other downloaded app. It
+needs macOS 14 Sonoma or later on Apple Silicon. For AI tasks, install and log in to the CLI you want to use
+(`claude`, `codex` or `gemini`); Kettle finds it in your shell's `PATH` and in the usual install locations.
+
+## Build from source
+
+### Requirements
 
 - macOS 14 Sonoma or later, Apple Silicon.
 - Xcode with the Swift 6 toolchain.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`.
-- For AI tasks: the CLI you want to use (`claude`, `codex` or `gemini`), installed and logged in. Kettle finds
-  it in your shell's `PATH` and in the usual install locations.
 
-## Build and run
-
-Kettle isn't on the App Store (see [Why not the App Store](#why-not-the-app-store)) and there's no prebuilt
-download yet, so you build it from source:
+### Build and run
 
 1. Run `make release`. It builds Kettle and copies it to `/Applications/Kettle.app`. No Apple account is
    needed: without one, the app is signed to run on your Mac only.
@@ -55,6 +62,7 @@ and set `BUNDLE_ID_PREFIX` in `Config/App.xcconfig` to a reverse-domain prefix o
 | `make run` | Builds, quits a running copy and opens the Debug build. |
 | `make test` | Builds and runs the unit tests (Swift Testing). |
 | `make release` | Release build; quits a running Kettle and replaces `/Applications/Kettle.app`. |
+| `make dist` | Notarized zip for a release in `build/dist/` (needs a paid team with a Developer ID certificate). |
 | `make icon` | Re-renders the app icon from `Scripts/make-icon.swift`. |
 | `make clean` | Removes `build/` and the generated project. |
 
@@ -148,7 +156,7 @@ log stream --level debug --predicate 'subsystem == "com.serhat.kettle"'
 1. In Settings → General, turn **Launch at login** off, then quit Kettle (menu bar popover → Quit).
 2. Remove the wake rule: `sudo rm /etc/sudoers.d/kettle-pmset`. Wakes already scheduled expire within two days;
    cancel one sooner with `sudo pmset schedule cancel wake "MM/dd/yy HH:mm:ss" Kettle`.
-3. Delete `/Applications/Kettle.app`.
+3. Delete Kettle from Applications.
 4. Delete the data folder: `rm -rf ~/Library/Application\ Support/Kettle`.
 
 ## Why not the App Store
