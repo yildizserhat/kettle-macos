@@ -12,9 +12,15 @@
 APP_NAME = Kettle
 BUNDLE_ID_PREFIX = com.serhat
 
-// Apple Developer team used for code signing. A stable signature matters on macOS:
-// notification permission and the login-item registration are tied to the app's signing identity,
-// so an ad-hoc ("-") signature that changes on every build would make macOS forget them.
-// Put your own team in Config/Local.xcconfig (not committed), e.g.:  DEVELOPMENT_TEAM = ABCDE12345
+// Code signing. Without an Apple Developer team the app is signed "to run locally" (ad-hoc), so anyone with
+// Xcode can build it. With a team, put these two lines in Config/Local.xcconfig (git-ignored):
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//     CODE_SIGN_IDENTITY = Apple Development
+//
+// A team signature is stable across builds. An ad-hoc one changes on every build, so macOS asks again for
+// notification permission and launch at login after each rebuild.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
 #include? "Local.xcconfig"

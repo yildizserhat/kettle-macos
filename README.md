@@ -34,11 +34,19 @@ The menu bar icon is a kettle. It puffs steam when Kettle starts and keeps steam
 Kettle isn't on the App Store (see [Why not the App Store](#why-not-the-app-store)) and there's no prebuilt
 download yet, so you build it from source:
 
-1. Create `Config/Local.xcconfig` (it's git-ignored) containing your Apple Developer team ID:
-   `DEVELOPMENT_TEAM = ABCDE12345`. In `Config/App.xcconfig`, set `BUNDLE_ID_PREFIX` to a reverse-domain prefix
-   of your own (e.g. `com.yourname`).
-2. Run `make release`. It builds Kettle and copies it to `/Applications/Kettle.app`.
-3. Open Kettle. There's no Dock icon or window: look for the kettle in the menu bar.
+1. Run `make release`. It builds Kettle and copies it to `/Applications/Kettle.app`. No Apple account is
+   needed: without one, the app is signed to run on your Mac only.
+2. Open Kettle. There's no Dock icon or window: look for the kettle in the menu bar.
+
+Optional, if you have an Apple Developer team (a free Apple ID works too): create `Config/Local.xcconfig`
+(it's git-ignored) with
+
+```
+DEVELOPMENT_TEAM = ABCDE12345
+CODE_SIGN_IDENTITY = Apple Development
+```
+
+and set `BUNDLE_ID_PREFIX` in `Config/App.xcconfig` to a reverse-domain prefix of your own (e.g. `com.yourname`).
 
 | Command | What it does |
 |---|---|
@@ -50,8 +58,9 @@ download yet, so you build it from source:
 | `make icon` | Re-renders the app icon from `Scripts/make-icon.swift`. |
 | `make clean` | Removes `build/` and the generated project. |
 
-A stable signing identity matters: macOS ties notification permission and launch at login to the app's
-signature, so with an ad-hoc signature that changes on every build it would keep forgetting them.
+Why sign with a team: macOS ties notification permission and launch at login to the app's signature. The
+"run locally" signature changes with every build, so after each rebuild macOS asks for notifications again
+and launch at login has to be switched on again. With a team signature that doesn't happen.
 
 ## Wake Mac
 
