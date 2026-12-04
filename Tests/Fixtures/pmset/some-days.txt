@@ -1,0 +1,4 @@
+Repeating power events:
+  wakepoweron at 5:28AM Some days
+Scheduled power events:
+ [0]  wake at 12/05/2026 00:54:38 by 'com.apple.alarm.user-invisible-com.apple.osanalytics.hardhighengagementtimer'

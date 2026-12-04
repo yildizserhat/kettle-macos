@@ -1,0 +1,20 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// The ONE place the app's name lives.
+//
+// Everything else is derived from APP_NAME:
+//   • PRODUCT_NAME / CFBundleName (what Finder and the menu bar show)
+//   • bundle id  com.serhat.<app_name lowercased>   (via the `:lower` build-setting operator)
+//   • the Xcode project/scheme name (the Makefile reads this file and exports APP_NAME for XcodeGen)
+//   • at runtime: AppInfo.name reads CFBundleName → data folder, wake owner tag, UI copy
+//
+// To rename the app: change APP_NAME here, then `make clean gen`.
+// ─────────────────────────────────────────────────────────────────────────────
+APP_NAME = Kettle
+BUNDLE_ID_PREFIX = com.serhat
+
+// Apple Developer team used for code signing. A stable signature matters on macOS:
+// notification permission and the login-item registration are tied to the app's signing identity,
+// so an ad-hoc ("-") signature that changes on every build would make macOS forget them.
+// Put your own team in Config/Local.xcconfig (not committed), e.g.:  DEVELOPMENT_TEAM = ABCDE12345
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"

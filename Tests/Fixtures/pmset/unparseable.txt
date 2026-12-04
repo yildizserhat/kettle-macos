@@ -1,0 +1,7 @@
+Repeating power events:
+  wakepoweron at 25:99AM every day
+  frobnicate at 5:00AM every day
+  sleep at 11:00PM Some days
+  this line makes no sense
+Scheduled power events:
+ garbage one-off line

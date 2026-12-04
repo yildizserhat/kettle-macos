@@ -1,0 +1,2 @@
+Repeating power events:
+  wakepoweron at 9:00AM weekends only

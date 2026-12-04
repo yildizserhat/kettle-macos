@@ -1,0 +1,8 @@
+.DS_Store
+build/
+*.xcodeproj/
+xcuserdata/
+*.xcuserstate
+
+# Personal build settings (signing team)
+Config/Local.xcconfig

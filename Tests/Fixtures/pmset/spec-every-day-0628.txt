@@ -1,0 +1,4 @@
+Repeating power events:
+  wakepoweron at 6:28AM every day
+Scheduled power events:
+ [0]  wake at 02/12/2026 23:14:24 by 'com.apple.alarm.user-invisible-com.apple.acmd.alarm'

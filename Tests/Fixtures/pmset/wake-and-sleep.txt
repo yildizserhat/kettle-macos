@@ -1,0 +1,5 @@
+Repeating power events:
+  wakepoweron at 5:28AM weekdays only
+  sleep at 11:00PM every day
+Scheduled power events:
+ [0]  wake at 12/04/2026 17:15:00 by 'com.apple.alarm.user-visible-PreciseTaskScheduler' User visible: true

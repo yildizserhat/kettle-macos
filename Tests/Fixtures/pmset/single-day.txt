@@ -1,0 +1,3 @@
+Repeating power events:
+  wakepoweron at 12:05PM Monday
+  shutdown at 12:00AM Friday
