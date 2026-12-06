@@ -75,7 +75,10 @@ protocol PowerAssertionHandle: AnyObject, Sendable {
 
 /// Creates IOPMAssertions (implemented by `PowerAssertion`).
 protocol PowerAssertionProviding: Sendable {
+    /// Blocks idle system sleep; the display may still turn off.
     func preventIdleSleep(reason: String) -> any PowerAssertionHandle
+    /// Blocks idle display sleep, which also keeps the system awake.
+    func preventDisplaySleep(reason: String) -> any PowerAssertionHandle
 }
 
 /// Waits until the network path is satisfied (implemented by `NetworkMonitor`).

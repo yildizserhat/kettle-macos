@@ -113,6 +113,10 @@ final class SchedFakePower: PowerAssertionProviding {
         return Handle { [counts] in counts.withLock { $0.released += 1 } }
     }
 
+    func preventDisplaySleep(reason: String) -> any PowerAssertionHandle {
+        preventIdleSleep(reason: reason)
+    }
+
     final class Handle: PowerAssertionHandle {
         private let onRelease: OSAllocatedUnfairLock<(@Sendable () -> Void)?>
         init(_ onRelease: @escaping @Sendable () -> Void) {

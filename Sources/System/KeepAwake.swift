@@ -135,10 +135,12 @@ enum AIActivityDetector {
     }
 }
 
-/// Holds a "prevent idle sleep" power assertion according to the Keep awake mode.
+/// Holds a "prevent idle display sleep" power assertion according to the Keep awake mode.
 ///
-/// Like the app's other assertions, this only blocks *idle* sleep: closing the lid (without an external
-/// display) or choosing Sleep still sleeps the Mac. The display may still turn off.
+/// The display stays on too: with a system-only assertion the screen went dark (and locked) after the
+/// display-sleep timeout, which looks exactly like the Mac falling asleep mid-task. This only blocks *idle*
+/// sleep: closing the lid (without an external display, unless the lid option is on) or choosing Sleep still
+/// sleeps the Mac.
 @Observable
 @MainActor
 final class KeepAwakeManager {
@@ -324,7 +326,7 @@ final class KeepAwakeManager {
         guard awake != isKeepingAwake else { return }
         isKeepingAwake = awake
         if awake {
-            assertion = power.preventIdleSleep(reason: "\(AppInfo.name): Keep awake")
+            assertion = power.preventDisplaySleep(reason: "\(AppInfo.name): Keep awake")
             Log.app.info("Keep awake: on")
         } else {
             assertion?.release()

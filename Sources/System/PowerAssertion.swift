@@ -19,19 +19,30 @@ import os
 /// Inspect live assertions with `pmset -g assertions` (look for the app's name and the `reason` string).
 struct PowerAssertion: PowerAssertionProviding {
     func preventIdleSleep(reason: String) -> any PowerAssertionHandle {
+        create(kIOPMAssertionTypePreventUserIdleSystemSleep, reason: reason)
+    }
+
+    /// `PreventUserIdleDisplaySleep`: the screen stays on (and doesn't lock), which also keeps the system awake.
+    /// For Keep awake: with only the system assertion the screen still went dark after the display-sleep
+    /// timeout, which looks like the Mac fell asleep while an AI tool was working.
+    func preventDisplaySleep(reason: String) -> any PowerAssertionHandle {
+        create(kIOPMAssertionTypePreventUserIdleDisplaySleep, reason: reason)
+    }
+
+    private func create(_ type: String, reason: String) -> any PowerAssertionHandle {
         var assertionID = IOPMAssertionID(0)
         let result = IOPMAssertionCreateWithName(
-            kIOPMAssertionTypePreventUserIdleSystemSleep as CFString,
+            type as CFString,
             IOPMAssertionLevel(kIOPMAssertionLevelOn),
             reason as CFString,
             &assertionID
         )
         guard result == kIOReturnSuccess else {
             // Not fatal: the task still runs, the Mac just might idle-sleep during a long run.
-            Log.scheduler.error("IOPMAssertionCreateWithName failed (\(result, privacy: .public)) for '\(reason, privacy: .public)'")
+            Log.scheduler.error("IOPMAssertionCreateWithName(\(type, privacy: .public)) failed (\(result, privacy: .public)) for '\(reason, privacy: .public)'")
             return PowerAssertionToken(assertionID: nil, reason: reason)
         }
-        Log.scheduler.debug("Power assertion \(assertionID) taken: \(reason, privacy: .public)")
+        Log.scheduler.debug("Power assertion \(assertionID) (\(type, privacy: .public)) taken: \(reason, privacy: .public)")
         return PowerAssertionToken(assertionID: assertionID, reason: reason)
     }
 }

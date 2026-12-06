@@ -22,6 +22,20 @@ struct PowerAssertionTests {
         #expect(!token.isHeld)
     }
 
+    /// Keep awake holds the display on (so the screen doesn't go dark mid-task); task runs only block system sleep.
+    @Test func displayAssertionKeepsTheScreenOn() throws {
+        let display = try #require(PowerAssertion().preventDisplaySleep(reason: "\(AppInfo.name) unit test") as? PowerAssertionToken)
+        let system = try #require(PowerAssertion().preventIdleSleep(reason: "\(AppInfo.name) unit test") as? PowerAssertionToken)
+        defer { display.release(); system.release() }
+        func type(_ token: PowerAssertionToken) throws -> String? {
+            let id = try #require(token.assertionID)
+            let properties = IOPMAssertionCopyProperties(id)?.takeRetainedValue() as? [String: Any]
+            return properties?[kIOPMAssertionTypeKey] as? String
+        }
+        #expect(try type(display) == kIOPMAssertionTypePreventUserIdleDisplaySleep)
+        #expect(try type(system) == kIOPMAssertionTypePreventUserIdleSystemSleep)
+    }
+
     @Test func failedCreationIsANoOpHandle() {
         let token = PowerAssertionToken(assertionID: nil, reason: "none")
         #expect(!token.isHeld)
